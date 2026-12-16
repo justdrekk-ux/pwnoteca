@@ -1,3 +1,4 @@
+
 <?php
 
 $maquinas = require __DIR__ . '/datos/maquinas.php';
@@ -96,6 +97,45 @@ require __DIR__ . '/includes/header.php';
 
             </div>
 
+
+            <?php if (!empty($maquina['walkthrough'])): ?>
+
+                <div class="detail-panel">
+
+                    <span class="section-eyebrow">GUÍA DE RESOLUCIÓN</span>
+
+                    <h2>Walkthrough</h2>
+
+                    <p>
+                        ¿Te has quedado atascado o quieres comprobar
+                        cómo se resuelve este laboratorio?
+                    </p>
+
+                    <p>
+                        Consulta nuestra guía paso a paso, con explicaciones
+                        de las vulnerabilidades, comandos utilizados
+                        y capturas de pantalla.
+                    </p>
+
+                    <p>
+                        <strong>¡Atención!</strong>
+                        La guía contiene spoilers y revela la solución
+                        completa del laboratorio.
+                    </p>
+
+                    <a
+                        href="<?= htmlspecialchars($maquina['walkthrough']) ?>"
+                        class="button button-primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ver walkthrough ↗
+                    </a>
+
+                </div>
+
+            <?php endif; ?>
+
         </div>
 
 
@@ -127,14 +167,33 @@ require __DIR__ . '/includes/header.php';
 
                 <h3>¿Preparado para el desafío?</h3>
 
-                <p>
-                    La descarga de este laboratorio estará disponible
-                    cuando publiquemos su versión inicial.
-                </p>
+                <?php if (!empty($maquina['descarga'])): ?>
 
-                <button class="button button-disabled" disabled>
-                    Descarga próximamente
-                </button>
+                    <p>
+                        Descarga los archivos del laboratorio y
+                        despliega la máquina en tu propio entorno
+                        utilizando Docker.
+                    </p>
+
+                    <a
+                        href="<?= htmlspecialchars($maquina['descarga']) ?>"
+                        class="button button-primary"
+                    >
+                        Descargar máquina ↓
+                    </a>
+
+                <?php else: ?>
+
+                    <p>
+                        La descarga de este laboratorio estará disponible
+                        cuando publiquemos su versión inicial.
+                    </p>
+
+                    <button class="button button-disabled" disabled>
+                        Descarga próximamente
+                    </button>
+
+                <?php endif; ?>
 
             </div>
 
